@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This is me | Deo Sahbana</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #0d0d1a;
+            --surface: rgba(20, 20, 40, 0.6);
+            --surface-hover: rgba(30, 30, 55, 0.75);
+            --text: #e0e0f0;
+            --text-secondary: #b0b0c8;
+            --neon-blue: #00d4ff;
+            --neon-cyan: #00f5d4;
+            --neon-purple: #b347ea;
+            --neon-pink: #ff3d8e;
+            --glass-bg: rgba(15, 15, 30, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            --card-bg: rgba(18, 18, 38, 0.65);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --glow-blue: 0 0 30px rgba(0, 212, 255, 0.4);
+            --glow-cyan: 0 0 30px rgba(0, 245, 212, 0.4);
+            --glow-purple: 0 0 30px rgba(179, 71, 234, 0.4);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        [data-theme="light"] {
+            --bg: #f0f2f8;
+            --bg-secondary: #e8eaf2;
+            --surface: rgba(255, 255, 255, 0.65);
+            --surface-hover: rgba(255, 255, 255, 0.85);
+            --text: #1a1a2e;
+            --text-secondary: #4a4a60;
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(0, 0, 0, 0.12);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+            cursor: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.custom-cursor * {
+            cursor: none;
+        }
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+            body.custom-cursor * {
+                cursor: auto;
+            }
+        }
+
+        /* Canvas Particles */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Digital Grid Background */
+        .digital-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.06;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.3) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan), 0 0 80px rgba(0, 245, 212, 0.5);
+            transition: transform 0.08s ease-out, width 0.15s, height 0.15s;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(0, 212, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transition: transform 0.2s ease-out, width 0.25s, height 0.25s, border-color 0.25s;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        .cursor-ring.hovering {
+            width: 60px;
+            height: 60px;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 30px rgba(179, 71, 234, 0.5);
+        }
+        @media (max-width: 768px) {
+            .cursor-dot,
+            .cursor-ring {
+                display: none;
+            }
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #06060f;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s, visibility 0.6s;
+            gap: 30px;
+        }
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--neon-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoSpin 2s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(0, 245, 212, 0.5), inset 0 0 30px rgba(0, 245, 212, 0.2);
+            position: relative;
+        }
+        .loading-logo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--neon-purple);
+            animation: logoSpinReverse 1.5s linear infinite;
+        }
+        @keyframes logoSpin {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 40px rgba(0, 245, 212, 0.5);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+                box-shadow: 0 0 70px rgba(179, 71, 234, 0.7);
+            }
+        }
+        @keyframes logoSpinReverse {
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+        .loading-logo-inner {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            z-index: 1;
+        }
+        .loading-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loadingPulse 1.5s ease-in-out infinite;
+            text-align: center;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        @keyframes loadingPulse {
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .loading-bar-container {
+            width: 280px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan), var(--neon-purple));
+            border-radius: 10px;
+            animation: loadingBar 2.5s ease-in-out forwards;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        @keyframes loadingBar {
+            0% {
+                width: 0%;
+            }
+            40% {
+                width: 60%;
+            }
+            70% {
+                width: 85%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Settings Gear */
+        .settings-gear {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9990;
+            width: 48px;
+            height: 48px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            font-size: 1.4rem;
+            transition: var(--transition);
+            box-shadow: var(--glass-shadow);
+            animation: gearSlowSpin 12s linear infinite;
+        }
+        .settings-gear:hover {
+            box-shadow: var(--glow-cyan);
+            border-color: var(--neon-cyan);
+        }
+        @keyframes gearSlowSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .settings-menu {
+            position: fixed;
+            top: 75px;
+            right: 20px;
+            z-index: 9989;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 10px 0;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: var(--glass-shadow), var(--glow-purple);
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px);
+            transition: var(--transition);
+        }
+        .settings-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .settings-menu a,
+        .settings-menu button {
+            display: block;
+            width: 100%;
+            padding: 10px 20px;
+            color: var(--text);
+            text-decoration: none;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: 0.5px;
+        }
+        .settings-menu a:hover,
+        .settings-menu button:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--neon-cyan);
+            padding-left: 25px;
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+            min-height: 50vh;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            margin: 15px auto 0;
+            border-radius: 5px;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* Home Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 50px rgba(0, 245, 212, 0.5), 0 0 100px rgba(0, 212, 255, 0.3);
+            animation: floatProfile 4s ease-in-out infinite;
+            background: linear-gradient(135deg, #1a1a3e, #0d0d2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--neon-cyan);
+            overflow: hidden;
+        }
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        @keyframes floatProfile {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        .profile-name {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-top: 25px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.6), 0 0 80px rgba(179, 71, 234, 0.4);
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+        @keyframes glowText {
+            0% {
+                text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 60px rgba(179, 71, 234, 0.7), 0 0 90px rgba(0, 245, 212, 0.5);
+            }
+        }
+        .typing-container {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            min-height: 30px;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--neon-cyan);
+            margin-left: 3px;
+            animation: blink 0.7s infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Social Cards */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .social-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            font-size: 3rem;
+            color: var(--text);
+        }
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            border-radius: 50%;
+            background: conic-gradient(transparent, var(--neon-cyan), transparent, var(--neon-purple), transparent);
+            opacity: 0;
+            animation: borderRotate 3s linear infinite;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+        @keyframes borderRotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .social-card:hover {
+            transform: scale(1.06);
+            box-shadow: var(--glow-cyan), 0 0 60px rgba(0, 212, 255, 0.35);
+            border-color: var(--neon-cyan);
+        }
+        .social-card:hover::before {
+            opacity: 0.5;
+        }
+        .social-card .social-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        .social-card:hover .social-icon {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 20px var(--neon-cyan));
+        }
+        .social-card .social-label {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* Circular Progress */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto 50px;
+        }
+        .circular-progress {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .circular-progress svg {
+            width: 130px;
+            height: 130px;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.4));
+        }
+        .circular-progress .bg-circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 10;
+        }
+        .circular-progress .fg-circle {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.8s ease-out;
+        }
+        .circular-progress .progress-text {
+            font-weight: 900;
+            font-size: 1.8rem;
+            fill: var(--text);
+            transform: rotate(90deg);
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        .circular-progress .label {
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Project Cards */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 25px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            cursor: pointer;
+            /* seluruh card bisa diklik */
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--glow-purple), 0 15px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(179, 71, 234, 0.5);
+        }
+        .project-card .project-logo {
+            width: 55px;
+            height: 55px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .project-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .project-card .meta span {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.7rem;
+        }
+        .project-card .btn-open {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: #fff;
+            border-radius: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            pointer-events: none;
+            /* biar klik seluruh card yang bekerja */
+        }
+        .project-card:hover .btn-open {
+            box-shadow: 0 0 40px rgba(179, 71, 234, 0.6);
+            transform: scale(1.05);
+        }
+        .project-card .btn-open::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -60px;
+            width: 40px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+            animation: btnShine 2s infinite;
+        }
+        @keyframes btnShine {
+            0% {
+                left: -60px;
+            }
+            100% {
+                left: 200px;
+            }
+        }
+
+        /* About & Goals */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 35px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--glass-shadow);
+            line-height: 1.8;
+        }
+        .goal-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .goal-list li {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            animation: goalFadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+        .goal-list li:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .goal-list li:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+        .goal-list li:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .goal-list li:nth-child(4) {
+            animation-delay: 0.55s;
+        }
+        .goal-list li:nth-child(5) {
+            animation-delay: 0.7s;
+        }
+        @keyframes goalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .goal-check {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+            animation: checkPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes checkPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-left: 40px;
+            border-left: 3px solid var(--neon-cyan);
+            box-shadow: -3px 0 20px rgba(0, 245, 212, 0.2);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 25px;
+            transition: var(--transition);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -46px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0, 245, 212, 0.6);
+            animation: timelineGlow 2s ease-in-out infinite;
+        }
+        @keyframes timelineGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 15px var(--neon-cyan);
+            }
+            50% {
+                box-shadow: 0 0 35px var(--neon-purple), 0 0 55px rgba(179, 71, 234, 0.6);
+            }
+        }
+        .timeline-year {
+            font-weight: 900;
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .tech-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            padding: 20px 10px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .tech-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--glow-cyan);
+            border-color: var(--neon-cyan);
+        }
+        .tech-item .tech-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9980;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: var(--glass-shadow);
+        }
+        .music-toggle:hover {
+            box-shadow: var(--glow-purple);
+            border-color: var(--neon-purple);
+        }
+        .music-toggle.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+        @keyframes musicPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--neon-cyan);
+            }
+            50% {
+                box-shadow: 0 0 45px var(--neon-purple);
+            }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9980;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: var(--glass-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            box-shadow: var(--glow-cyan);
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            display: flex;
+            gap: 10px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text);
+            font-size: 1rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: 0.5px;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 245, 212, 0.3);
+        }
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-text {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+
+        /* Developer Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 99950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 35px;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: var(--glass-shadow), var(--glow-purple);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.4s ease;
+        }
+        @keyframes modalIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .modal input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 1rem;
+            margin: 15px 0;
+            font-family: var(--font);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        .modal input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+        }
+        .modal .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: #fff;
+            transition: var(--transition);
+            font-family: var(--font);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        .modal .btn:hover {
+            box-shadow: 0 0 40px rgba(179, 71, 234, 0.6);
+        }
+        .modal .btn-close {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-left: 10px;
+            box-shadow: none;
+        }
+        .modal .btn-close:hover {
+            border-color: #ff4444;
+            box-shadow: 0 0 20px rgba(255, 68, 68, 0.4);
+            color: #ff4444;
+        }
+        .modal .error-msg {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            letter-spacing: 0.5px;
+        }
+
+        /* Crop Modal */
+        #crop-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 99970;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            flex-direction: column;
+            gap: 20px;
+        }
+        #crop-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        #crop-canvas {
+            max-width: 90vw;
+            max-height: 60vh;
+            border: 2px solid var(--neon-cyan);
+            border-radius: var(--radius);
+            box-shadow: var(--glow-cyan);
+            cursor: move;
+            touch-action: none;
+        }
+        .crop-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .crop-controls button {
+            padding: 12px 28px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .crop-save {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 245, 212, 0.4);
+        }
+        .crop-save:hover {
+            box-shadow: 0 0 45px rgba(0, 245, 212, 0.7);
+            transform: scale(1.04);
+        }
+        .crop-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .crop-cancel:hover {
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+        .crop-zoom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .crop-zoom input {
+            width: 100px;
+            accent-color: var(--neon-cyan);
+        }
+
+        /* Developer Panel */
+        #dev-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99960;
+            background: var(--bg);
+            overflow-y: auto;
+            display: none;
+            padding: 20px;
+        }
+        #dev-panel.active {
+            display: block;
+        }
+        .dev-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--card-border);
+            margin-bottom: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .dev-header h2 {
+            letter-spacing: 2px;
+            font-size: 1.4rem;
+        }
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .dev-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .dev-card h3 {
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: var(--neon-cyan);
+        }
+        .dev-card input,
+        .dev-card textarea,
+        .dev-card select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            font-family: var(--font);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .dev-card input:focus,
+        .dev-card textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+        }
+        .dev-card textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .dev-card .btn-sm {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-family: var(--font);
+            font-size: 0.8rem;
+            transition: var(--transition);
+            margin: 3px;
+        }
+        .btn-save {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+        .btn-delete {
+            background: #ff4444;
+            color: #fff;
+        }
+        .btn-add {
+            background: var(--neon-purple);
+            color: #fff;
+        }
+        .btn-export {
+            background: #2d6a4f;
+            color: #fff;
+        }
+        .btn-import {
+            background: #6a4f2d;
+            color: #fff;
+        }
+        .dev-card .btn-sm:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        .dev-photo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--neon-cyan);
+            margin: 8px 0;
+            display: block;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+        }
+        .dev-photo-upload {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .dev-photo-upload label {
+            background: var(--neon-purple);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .dev-photo-upload label:hover {
+            box-shadow: 0 0 20px rgba(179, 71, 234, 0.5);
+            transform: scale(1.03);
+        }
+        .dev-photo-upload input[type="file"] {
+            display: none;
+        }
+        .dev-photo-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .profile-pic {
+                width: 140px;
+                height: 140px;
+            }
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .circular-progress svg {
+                width: 100px;
+                height: 100px;
+            }
+            .tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .settings-gear {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            #crop-canvas {
+                max-width: 95vw;
+                max-height: 45vh;
+            }
+            .loading-title {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+        }
+        @media (max-width: 400px) {
+            .profile-name {
+                font-size: 1.5rem;
+            }
+            .loading-title {
+                font-size: 1.1rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .circular-progress svg {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        /* Ripple */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: rippleAnim 0.7s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Hologram scan line */
+        .hologram-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 245, 212, 0.15);
+            pointer-events: none;
+            z-index: 9995;
+            animation: hologramScan 4s linear infinite;
+            box-shadow: 0 0 30px rgba(0, 245, 212, 0.3);
+        }
+        @keyframes hologramScan {
+            0% {
+                top: -2px;
+            }
+            100% {
+                top: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="custom-cursor">
+
+    <!-- Hologram Scan Line -->
+    <div class="hologram-line"></div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Digital Grid -->
+    <div class="digital-grid"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-logo">
+            <span class="loading-logo-inner">⚡</span>
+        </div>
+        <div class="loading-title">LOADING ....
+welcome to my portofolio digital
+by : deshbanaa infomatics</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Settings Gear -->
+    <div class="settings-gear" id="settings-gear" title="Menu">⚙️</div>
+    <div class="settings-menu" id="settings-menu">
+        <a href="#home">🏠 Home</a>
+        <a href="#about">👤 About</a>
+        <a href="#projects">📁 Project</a>
+        <a href="#social">🔗 Social Media</a>
+        <button onclick="openDevModal()">🔐 Developer</button>
+        <button onclick="cycleTheme()">🎨 Theme</button>
+        <button onclick="toggleMusic()">🎵 Music</button>
+    </div>
+
+    <!-- Music Toggle -->
+    <div class="music-toggle" id="music-toggle" title="Music ON/OFF">🎵</div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="back-to-top" title="Back to Top">▲</div>
+
+    <!-- Crop Modal -->
+    <div id="crop-modal-overlay">
+        <canvas id="crop-canvas"></canvas>
+        <div class="crop-zoom">
+            <span>🔍 Zoom:</span>
+            <input type="range" id="crop-zoom-slider" min="0.5" max="3" step="0.1" value="1">
+            <span id="crop-zoom-value">1.0x</span>
+        </div>
+        <div class="crop-controls">
+            <button class="crop-save" onclick="applyCrop()">✅ Crop & Save</button>
+            <button class="crop-cancel" onclick="closeCropModal()">✕ Cancel</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- HOME -->
+        <section id="home">
+            <div class="profile-pic reveal" id="profile-pic-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%231a1a3e' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='80' fill='%2300f5d4' font-family='sans-serif'%3E👤%3C/text%3E%3C/svg%3E"
+                alt="Profile" id="profile-img">
+            </div>
+            <h1 class="profile-name reveal" id="profile-name-display">Deo Sahbana</h1>
+            <div class="typing-container reveal">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+            </div>
+            <p class="reveal" style="color:var(--text-secondary);max-width:550px;margin:15px auto;" id="bio-display">
+                teknologi selalu berkembang dan maju , oleh karena itu saya beecita-cita sebagai programmer untuk mengembangkan teknologi untuk masa depan
+            </p>
+        </section>
+
+        <!-- SOCIAL MEDIA -->
+        <section id="social">
+            <h2 class="section-title reveal">SOCIAL MEDIA</h2>
+            <div class="social-grid reveal" id="social-grid">
+                <!-- Card 1: TikTok logo -> Threads link -->
+                <div class="social-card ripple" onclick="openSocial('https://www.threads.com/@deshbanaaa_')" title="Threads">
+                    <div class="social-icon">🎵</div>
+                    <div class="social-label">TikTok / Threads</div>
+                </div>
+                <!-- Card 2: Instagram -->
+                <div class="social-card ripple" onclick="openSocial('https://www.instagram.com/deshbanaaa_?igsh=YWp2cXlqdDU2bW0=')" title="Instagram">
+                    <div class="social-icon">📸</div>
+                    <div class="social-label">Instagram</div>
+                </div>
+                <!-- Card 3: Threads -->
+                <div class="social-card ripple" onclick="openSocial('https://www.threads.com/@deshbanaaa_')" title="Threads">
+                    <div class="social-icon">🧵</div>
+                    <div class="social-label">Threads</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY PROJECT -->
+        <section id="projects">
+            <h2 class="section-title reveal">MY PROJECT</h2>
+            <!-- Stats -->
+            <div class="stats-grid reveal" id="stats-grid">
+                <div class="circular-progress">
+                    <svg viewBox="0 0 140 140">
+                        <circle class="bg-circle" cx="70" cy="70" r="60"/>
+                        <circle class="fg-circle" cx="70" cy="70" r="60" stroke="var(--neon-cyan)" stroke-dasharray="377" stroke-dashoffset="377" data-progress="85" id="circ-html"/>
+                        <text class="progress-text" x="70" y="70" id="circ-html-text">0%</text>
+                    </svg>
+                    <span class="label">HTML</span>
+                </div>
+                <div class="circular-progress">
+                    <svg viewBox="0 0 140 140">
+                        <circle class="bg-circle" cx="70" cy="70" r="60"/>
+                        <circle class="fg-circle" cx="70" cy="70" r="60" stroke="var(--neon-purple)" stroke-dasharray="377" stroke-dashoffset="377" data-progress="70" id="circ-js"/>
+                        <text class="progress-text" x="70" y="70" id="circ-js-text">0%</text>
+                    </svg>
+                    <span class="label">JavaScript</span>
+                </div>
+                <div class="circular-progress">
+                    <svg viewBox="0 0 140 140">
+                        <circle class="bg-circle" cx="70" cy="70" r="60"/>
+                        <circle class="fg-circle" cx="70" cy="70" r="60" stroke="var(--neon-pink)" stroke-dasharray="377" stroke-dashoffset="377" data-progress="60" id="circ-py"/>
+                        <text class="progress-text" x="70" y="70" id="circ-py-text">0%</text>
+                    </svg>
+                    <span class="label">Python</span>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container reveal">
+                <input type="text" class="search-input" id="search-project" placeholder="🔍 Search Project...">
+            </div>
+
+            <!-- Project Cards -->
+            <div class="project-grid reveal" id="project-grid">
+                <!-- Default project -->
+                <div class="project-card ripple" data-name="AI Dashboard" data-link="#" onclick="openProjectCard(this)">
+                    <div class="project-logo">🤖</div>
+                    <h3>AI Dashboard</h3>
+                    <p>Smart analytics dashboard with real-time AI insights and predictive modeling.</p>
+                    <div class="meta">
+                        <span>✅ Active</span><span>v1.2.0</span><span>2025-03-15</span><span>AI/Web</span>
+                    </div>
+                    <span class="btn-open">Open Project</span>
+                </div>
+                <div class="project-card ripple" data-name="Cyber Scanner" data-link="#" onclick="openProjectCard(this)">
+                    <div class="project-logo">🛡️</div>
+                    <h3>Cyber Scanner</h3>
+                    <p>Network vulnerability scanner with real-time threat detection and reporting.</p>
+                    <div class="meta">
+                        <span>✅ Active</span><span>v2.0.1</span><span>2025-05-20</span><span>Security</span>
+                    </div>
+                    <span class="btn-open">Open Project</span>
+                </div>
+                <div class="project-card ripple" data-name="Neural Chat" data-link="#" onclick="openProjectCard(this)">
+                    <div class="project-logo">💬</div>
+                    <h3>Neural Chat</h3>
+                    <p>AI-powered chat application with natural language processing capabilities.</p>
+                    <div class="meta">
+                        <span>🚧 Beta</span><span>v0.9.5</span><span>2025-06-10</span><span>AI/Chat</span>
+                    </div>
+                    <span class="btn-open">Open Project</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about">
+            <h2 class="section-title reveal">ABOUT ME</h2>
+            <div class="about-content reveal" id="about-content">
+                <p>👋 Hi! I'm <strong>Deo Sahbana</strong>, a passionate tech enthusiast and aspiring programmer. I believe technology is the key to shaping the future, and I'm dedicated to mastering the skills needed to build innovative solutions.</p>
+                <p style="margin-top:12px;">My journey started with curiosity about how things work on the internet. Now I'm diving deep into programming, AI, cybersecurity, and modern web development.</p>
+            </div>
+        </section>
+
+        <!-- MY GOALS -->
+        <section id="goals">
+            <h2 class="section-title reveal">MY GOALS</h2>
+            <ul class="goal-list reveal" id="goal-list">
+                <li><span class="goal-check">✓</span> Become Programmer</li>
+                <li><span class="goal-check">✓</span> Build AI</li>
+                <li><span class="goal-check">✓</span> Create Modern Website</li>
+                <li><span class="goal-check">✓</span> Cyber Security</li>
+                <li><span class="goal-check">✓</span> Mobile Developer</li>
+            </ul>
+        </section>
+
+        <!-- MY JOURNEY -->
+        <section id="journey">
+            <h2 class="section-title reveal">MY JOURNEY</h2>
+            <div class="timeline reveal" id="timeline">
+                <div class="timeline-item"><span class="timeline-year">2025</span> — Belajar HTML</div>
+                <div class="timeline-item">↓ Belajar CSS</div>
+                <div class="timeline-item">↓ Belajar JavaScript</div>
+                <div class="timeline-item">↓ Belajar Python</div>
+                <div class="timeline-item">↓ Belajar AI</div>
+                <div class="timeline-item">↓ Membuat Project</div>
+                <div class="timeline-item">🏆 Menjadi Programmer</div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="techstack">
+            <h2 class="section-title reveal">TECH STACK</h2>
+            <div class="tech-grid reveal" id="tech-grid">
+                <div class="tech-item"><span class="tech-icon">🟧</span>HTML</div>
+                <div class="tech-item"><span class="tech-icon">🟦</span>CSS</div>
+                <div class="tech-item"><span class="tech-icon">🟨</span>JavaScript</div>
+                <div class="tech-item"><span class="tech-icon">🐍</span>Python</div>
+                <div class="tech-item"><span class="tech-icon">🔀</span>Git</div>
+                <div class="tech-item"><span class="tech-icon">🐙</span>GitHub</div>
+                <div class="tech-item"><span class="tech-icon">💙</span>VS Code</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">Design by : <span style="color:var(--neon-cyan);">Deshbanaaa Informatics</span></p>
+    </footer>
+
+    <!-- Developer Modal -->
+    <div class="modal-overlay" id="dev-modal-overlay">
+        <div class="modal">
+            <h3 style="letter-spacing:2px;margin-bottom:10px;">🔐 Developer Access</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Masukkan Developer ID</p>
+            <input type="password" id="dev-id-input" placeholder="Developer ID">
+            <p class="error-msg" id="dev-error">Access Denied</p>
+            <button class="btn" onclick="verifyDev()">Login</button>
+            <button class="btn btn-close" onclick="closeDevModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Developer Panel -->
+    <div id="dev-panel">
+        <div class="dev-header">
+            <h2>⚙️ Developer Panel</h2>
+            <button class="btn btn-close" onclick="closeDevPanel()" style="padding:10px 20px;">✕ Close</button>
+        </div>
+        <div class="dev-grid">
+            <div class="dev-card">
+                <h3>👤 Profile</h3>
+                <input type="text" id="dev-name" placeholder="Nama">
+                <textarea id="dev-bio" placeholder="Bio"></textarea>
+                <div class="dev-photo-upload">
+                    <label for="dev-photo-file">📷 Pilih Foto</label>
+                    <input type="file" id="dev-photo-file" accept="image/*" onchange="handlePhotoSelect(event)">
+                    <button class="btn-sm btn-delete" onclick="removePhoto()" style="margin-left:4px;">🗑 Hapus Foto</button>
+                </div>
+                <img class="dev-photo-preview" id="dev-photo-preview" src="" alt="Preview" style="display:none;">
+                <div class="dev-photo-actions" id="dev-photo-actions" style="display:none;">
+                    <button class="btn-sm btn-save" onclick="reCropPhoto()">✂️ Crop Ulang</button>
+                </div>
+                <button class="btn-sm btn-save" onclick="saveProfile()" style="margin-top:8px;">💾 Save Profile</button>
+            </div>
+            <div class="dev-card">
+                <h3>📊 Statistik Skill</h3>
+                <div id="dev-stats-list"></div>
+                <button class="btn-sm btn-add" onclick="addStat()">+ Tambah Statistik</button>
+            </div>
+            <div class="dev-card">
+                <h3>🔗 Social Media</h3>
+                <div id="dev-social-list"></div>
+                <button class="btn-sm btn-add" onclick="addSocial()">+ Tambah Social</button>
+            </div>
+            <div class="dev-card">
+                <h3>📁 Projects</h3>
+                <div id="dev-projects-list"></div>
+                <button class="btn-sm btn-add" onclick="addProject()">+ Tambah Project</button>
+            </div>
+            <div class="dev-card">
+                <h3>🎨 Theme & Music</h3>
+                <select id="dev-theme" onchange="setTheme(this.value)">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                    <option value="auto">Auto</option>
+                </select>
+                <input type="text" id="dev-music-url" placeholder="URL Music (MP3)">
+                <button class="btn-sm btn-save" onclick="saveMusic()">💾 Save Music</button>
+            </div>
+            <div class="dev-card">
+                <h3>💾 Backup & Restore</h3>
+                <button class="btn-sm btn-export" onclick="exportData()">📥 Export Data</button>
+                <button class="btn-sm btn-import" onclick="document.getElementById('import-file').click()">📤 Import Data</button>
+                <input type="file" id="import-file" style="display:none;" accept=".json" onchange="importData(event)">
+                <button class="btn-sm btn-save" onclick="backupData()" style="margin-top:8px;">💾 Backup</button>
+                <button class="btn-sm btn-delete" onclick="restoreData()">🔄 Restore Default</button>
+            </div>
+            <div class="dev-card">
+                <h3>📝 About, Goals, Journey, Tech Stack</h3>
+                <textarea id="dev-about" placeholder="About Me"></textarea>
+                <textarea id="dev-goals" placeholder="Goals (satu per baris)"></textarea>
+                <textarea id="dev-journey" placeholder="Journey (satu per baris)"></textarea>
+                <textarea id="dev-techstack" placeholder="Tech Stack (satu per baris)"></textarea>
+                <button class="btn-sm btn-save" onclick="saveContent()">💾 Save All</button>
+            </div>
+            <div class="dev-card">
+                <h3>📋 Footer</h3>
+                <input type="text" id="dev-footer" placeholder="Footer text">
+                <button class="btn-sm btn-save" onclick="saveFooter()">💾 Save Footer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="bg-music" loop preload="none" style="display:none;"></audio>
+
+    <script>
+        // ==================== DATA STORE ====================
+        const DEFAULT_DATA = {
+            name: 'Deo Sahbana',
+            bio: 'teknologi selalu berkembang dan maju , oleh karena itu saya beecita-cita sebagai programmer untuk mengembangkan teknologi untuk masa depan',
+            photo: '',
+            originalPhoto: '',
+            stats: [
+                { label: 'HTML', value: 85, color: 'var(--neon-cyan)' },
+                { label: 'JavaScript', value: 70, color: 'var(--neon-purple)' },
+                { label: 'Python', value: 60, color: 'var(--neon-pink)' },
+            ],
+            socials: [
+                { icon: '🎵', label: 'TikTok / Threads',
+                    url: 'https://www.threads.com/@deshbanaaa_' },
+                { icon: '📸', label: 'Instagram',
+                    url: 'https://www.instagram.com/deshbanaaa_?igsh=YWp2cXlqdDU2bW0=' },
+                { icon: '🧵', label: 'Threads', url: 'https://www.threads.com/@deshbanaaa_' },
+            ],
+            projects: [
+                { logo: '🤖', name: 'AI Dashboard',
+                    desc: 'Smart analytics dashboard with real-time AI insights and predictive modeling.',
+                    status: '✅ Active', version: 'v1.2.0', date: '2025-03-15', category: 'AI/Web',
+                    link: '#' },
+                { logo: '🛡️', name: 'Cyber Scanner',
+                    desc: 'Network vulnerability scanner with real-time threat detection and reporting.',
+                    status: '✅ Active', version: 'v2.0.1', date: '2025-05-20', category: 'Security',
+                    link: '#' },
+                { logo: '💬', name: 'Neural Chat',
+                    desc: 'AI-powered chat application with natural language processing capabilities.',
+                    status: '🚧 Beta', version: 'v0.9.5', date: '2025-06-10', category: 'AI/Chat',
+                    link: '#' },
+            ],
+            about: '👋 Hi! I\'m <strong>Deo Sahbana</strong>, a passionate tech enthusiast and aspiring programmer. I believe technology is the key to shaping the future, and I\'m dedicated to mastering the skills needed to build innovative solutions.\n\nMy journey started with curiosity about how things work on the internet. Now I\'m diving deep into programming, AI, cybersecurity, and modern web development.',
+            goals: ['Become Programmer', 'Build AI', 'Create Modern Website', 'Cyber Security',
+            'Mobile Developer'],
+            journey: ['2025 — Belajar HTML', '↓ Belajar CSS', '↓ Belajar JavaScript', '↓ Belajar Python',
+                '↓ Belajar AI', '↓ Membuat Project', '🏆 Menjadi Programmer'],
+            techstack: ['HTML', 'CSS', 'JavaScript', 'Python', 'Git', 'GitHub', 'VS Code'],
+            footer: 'Deshbanaaa Informatics',
+            musicUrl: '',
+            theme: 'dark',
+        };
+
+        let appData = JSON.parse(localStorage.getItem('thisisme_data')) || JSON.parse(JSON.stringify(
+        DEFAULT_DATA));
+        const DEV_ID = 'AD-679-899DX-57';
+
+        // Crop state
+        let cropState = {
+            image: null,
+            canvas: null,
+            ctx: null,
+            zoom: 1,
+            offsetX: 0,
+            offsetY: 0,
+            isDragging: false,
+            dragStartX: 0,
+            dragStartY: 0,
+            originalOffsetX: 0,
+            originalOffsetY: 0,
+            resultBase64: null,
+            originalBase64: null,
+        };
+
+        function saveData() {
+            localStorage.setItem('thisisme_data', JSON.stringify(appData));
+        }
+
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.body.classList.add('custom-cursor');
+                initParticles();
+                animateCircularProgress();
+                startTypingEffect();
+                initScrollReveal();
+            }, 2500);
+        });
+
+        // ==================== PARTICLES ====================
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const maxParticles = 80;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.8;
+                    this.speedY = (Math.random() - 0.5) * 0.8;
+                    this.opacity = Math.random() * 0.6 + 0.2;
+                    this.color = ['#00d4ff', '#00f5d4', '#b347ea', '#ff3d8e'][Math.floor(Math.random() * 4)];
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas
+                        .height + 10) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fill();
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = this.color;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = 'rgba(0,212,255,0.08)';
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ==================== CUSTOM CURSOR ====================
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        let mouseX = 0,
+            mouseY = 0;
+        let ringX = 0,
+            ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .social-card, .project-card, .settings-gear, .music-toggle, .back-to-top, input, textarea, select')
+            .forEach(el => {
+                el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
+            });
+
+        // ==================== TYPING EFFECT ====================
+        function startTypingEffect() {
+            const textEl = document.getElementById('typing-text');
+            const bio = appData.bio;
+            let i = 0;
+            textEl.textContent = '';
+
+            function type() {
+                if (i < bio.length) {
+                    textEl.textContent += bio.charAt(i);
+                    i++;
+                    setTimeout(type, 35 + Math.random() * 25);
+                } else {
+                    setTimeout(() => {
+                        textEl.textContent = '';
+                        i = 0;
+                        type();
+                    }, 4000);
+                }
+            }
+            type();
+        }
+
+        // ==================== CIRCULAR PROGRESS ====================
+        function animateCircularProgress() {
+            const circles = document.querySelectorAll('.fg-circle');
+            circles.forEach(circle => {
+                const progress = parseInt(circle.getAttribute('data-progress'));
+                const circumference = 2 * Math.PI * 60;
+                const offset = circumference - (progress / 100) * circumference;
+                circle.style.strokeDasharray = circumference;
+                circle.style.strokeDashoffset = circumference;
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = offset;
+                }, 200);
+                const textEl = circle.parentElement.querySelector('.progress-text');
+                if (textEl) {
+                    animateNumber(textEl, 0, progress, 1800);
+                }
+            });
+        }
+
+        function animateNumber(el, start, end, duration) {
+            const startTime = performance.now();
+
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (end - start) * eased);
+                el.textContent = current + '%';
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ==================== SCROLL REVEAL ====================
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(r => observer.observe(r));
+            reveals.forEach(r => {
+                const rect = r.getBoundingClientRect();
+                if (rect.top < window.innerHeight) r.classList.add('revealed');
+            });
+        }
+
+        // ==================== RIPPLE EFFECT ====================
+        document.addEventListener('click', function(e) {
+            const rippleEl = e.target.closest('.ripple');
+            if (!rippleEl) return;
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple-effect');
+            const rect = rippleEl.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            rippleEl.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        });
+
+        // ==================== SETTINGS MENU ====================
+        document.getElementById('settings-gear').addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('settings-menu').classList.toggle('active');
+        });
+        document.addEventListener('click', () => {
+            document.getElementById('settings-menu').classList.remove('active');
+        });
+
+        // ==================== MUSIC ====================
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                musicToggle.textContent = '🎵';
+                isMusicPlaying = false;
+            } else {
+                if (appData.musicUrl && bgMusic.src !== appData.musicUrl) {
+                    bgMusic.src = appData.musicUrl;
+                }
+                bgMusic.play().catch(() => {});
+                musicToggle.classList.add('playing');
+                musicToggle.textContent = '🔊';
+                isMusicPlaying = true;
+            }
+        }
+        musicToggle.addEventListener('click', toggleMusic);
+
+        function saveMusic() {
+            appData.musicUrl = document.getElementById('dev-music-url').value;
+            if (appData.musicUrl) {
+                bgMusic.src = appData.musicUrl;
+            }
+            saveData();
+            alert('Music URL saved!');
+        }
+
+        // ==================== THEME ====================
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            appData.theme = theme;
+            saveData();
+        }
+
+        function cycleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            if (current === 'dark') setTheme('light');
+            else if (current === 'light') setTheme('dark');
+            else setTheme('dark');
+        }
+        if (appData.theme) setTheme(appData.theme);
+
+        // ==================== BACK TO TOP ====================
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ==================== SOCIAL LINKS ====================
+        function openSocial(url) {
+            window.open(url, '_blank');
+        }
+
+        // ==================== PROJECT CARD CLICK ====================
+        function openProjectCard(card) {
+            const link = card.getAttribute('data-link');
+            if (link && link !== '#') {
+                window.open(link, '_blank');
+            }
+        }
+
+        // ==================== SEARCH ====================
+        document.getElementById('search-project').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const cards = document.querySelectorAll('#project-grid .project-card');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                card.style.display = name.includes(query) ? '' : 'none';
+            });
+        });
+
+        // ==================== PHOTO UPLOAD & CROP ====================
+        function handlePhotoSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                cropState.originalBase64 = base64;
+                openCropModal(base64);
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function openCropModal(base64) {
+            const overlay = document.getElementById('crop-modal-overlay');
+            const canvas = document.getElementById('crop-canvas');
+            const img = new Image();
+            img.onload = function() {
+                cropState.image = img;
+                cropState.canvas = canvas;
+                cropState.ctx = canvas.getContext('2d');
+                cropState.zoom = 1;
+                cropState.offsetX = 0;
+                cropState.offsetY = 0;
+                document.getElementById('crop-zoom-slider').value = 1;
+                document.getElementById('crop-zoom-value').textContent = '1.0x';
+                const size = Math.min(window.innerWidth * 0.8, window.innerHeight * 0.5, 400);
+                canvas.width = size;
+                canvas.height = size;
+                drawCropPreview();
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+            img.src = base64;
+        }
+
+        function closeCropModal() {
+            document.getElementById('crop-modal-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+            cropState.image = null;
+        }
+
+        function drawCropPreview() {
+            if (!cropState.image || !cropState.ctx) return;
+            const ctx = cropState.ctx;
+            const canvas = cropState.canvas;
+            const img = cropState.image;
+            const size = canvas.width;
+            const zoom = cropState.zoom;
+            const scaledW = img.width * zoom;
+            const scaledH = img.height * zoom;
+            const offsetX = cropState.offsetX;
+            const offsetY = cropState.offsetY;
+            ctx.clearRect(0, 0, size, size);
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, offsetX, offsetY, scaledW, scaledH);
+            // Draw circle overlay
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0,245,212,0.7)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([8, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // Darken outside circle
+            ctx.beginPath();
+            ctx.rect(0, 0, size, size);
+            ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2, true);
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.fill();
+        }
+
+        // Crop canvas drag & zoom
+        const cropCanvas = document.getElementById('crop-canvas');
+        cropCanvas.addEventListener('mousedown', (e) => {
+            cropState.isDragging = true;
+            cropState.dragStartX = e.clientX;
+            cropState.dragStartY = e.clientY;
+            cropState.originalOffsetX = cropState.offsetX;
+            cropState.originalOffsetY = cropState.offsetY;
+            cropCanvas.style.cursor = 'grabbing';
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!cropState.isDragging) return;
+            const dx = e.clientX - cropState.dragStartX;
+            const dy = e.clientY - cropState.dragStartY;
+            cropState.offsetX = cropState.originalOffsetX + dx;
+            cropState.offsetY = cropState.originalOffsetY + dy;
+            drawCropPreview();
+        });
+        window.addEventListener('mouseup', () => {
+            cropState.isDragging = false;
+            cropCanvas.style.cursor = 'move';
+        });
+        // Touch support
+        cropCanvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                cropState.isDragging = true;
+                cropState.dragStartX = e.touches[0].clientX;
+                cropState.dragStartY = e.touches[0].clientY;
+                cropState.originalOffsetX = cropState.offsetX;
+                cropState.originalOffsetY = cropState.offsetY;
+            }
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (!cropState.isDragging || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - cropState.dragStartX;
+            const dy = e.touches[0].clientY - cropState.dragStartY;
+            cropState.offsetX = cropState.originalOffsetX + dx;
+            cropState.offsetY = cropState.originalOffsetY + dy;
+            drawCropPreview();
+        });
+        window.addEventListener('touchend', () => {
+            cropState.isDragging = false;
+        });
+        document.getElementById('crop-zoom-slider').addEventListener('input', function() {
+            cropState.zoom = parseFloat(this.value);
+            document.getElementById('crop-zoom-value').textContent = this.value + 'x';
+            drawCropPreview();
+        });
+
+        function applyCrop() {
+            if (!cropState.image || !cropState.canvas) return;
+            const canvas = cropState.canvas;
+            const size = canvas.width;
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = size;
+            offCanvas.height = size;
+            const offCtx = offCanvas.getContext('2d');
+            offCtx.drawImage(canvas, 0, 0);
+            const finalCanvas = document.createElement('canvas');
+            finalCanvas.width = size;
+            finalCanvas.height = size;
+            const finalCtx = finalCanvas.getContext('2d');
+            finalCtx.beginPath();
+            finalCtx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            finalCtx.clip();
+            finalCtx.drawImage(offCanvas, 0, 0);
+            cropState.resultBase64 = finalCanvas.toDataURL('image/png');
+            appData.photo = cropState.resultBase64;
+            appData.originalPhoto = cropState.originalBase64;
+            saveData();
+            updatePhotoPreview();
+            renderProfilePhoto();
+            closeCropModal();
+            alert('Foto berhasil disimpan! ✅');
+        }
+
+        function reCropPhoto() {
+            const base64 = appData.originalPhoto || appData.photo;
+            if (base64 && base64.startsWith('data:image')) {
+                openCropModal(base64);
+            } else {
+                alert('Tidak ada foto untuk di-crop ulang. Silakan pilih foto baru.');
+            }
+        }
+
+        function removePhoto() {
+            appData.photo = '';
+            appData.originalPhoto = '';
+            saveData();
+            updatePhotoPreview();
+            renderProfilePhoto();
+            alert('Foto dihapus.');
+        }
+
+        function updatePhotoPreview() {
+            const preview = document.getElementById('dev-photo-preview');
+            const actions = document.getElementById('dev-photo-actions');
+            if (appData.photo && appData.photo.startsWith('data:image')) {
+                preview.src = appData.photo;
+                preview.style.display = 'block';
+                actions.style.display = 'flex';
+            } else {
+                preview.style.display = 'none';
+                actions.style.display = 'none';
+            }
+        }
+
+        function renderProfilePhoto() {
+            const imgEl = document.getElementById('profile-img');
+            if (appData.photo && appData.photo.startsWith('data:image')) {
+                imgEl.src = appData.photo;
+            } else {
+                imgEl.src =
+                    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%231a1a3e' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='80' fill='%2300f5d4' font-family='sans-serif'%3E👤%3C/text%3E%3C/svg%3E";
+            }
+        }
+
+        // ==================== DEV MODAL ====================
+        function openDevModal() {
+            document.getElementById('dev-modal-overlay').classList.add('active');
+            document.getElementById('dev-id-input').value = '';
+            document.getElementById('dev-error').style.display = 'none';
+        }
+
+        function closeDevModal() {
+            document.getElementById('dev-modal-overlay').classList.remove('active');
+        }
+
+        function verifyDev() {
+            const input = document.getElementById('dev-id-input').value.trim();
+            if (input === DEV_ID) {
+                closeDevModal();
+                openDevPanel();
+            } else {
+                document.getElementById('dev-error').style.display = 'block';
+                document.getElementById('dev-id-input').style.borderColor = '#ff4444';
+                setTimeout(() => {
+                    document.getElementById('dev-id-input').style.borderColor = '';
+                }, 1500);
+            }
+        }
+        document.getElementById('dev-id-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') verifyDev();
+        });
+
+        // ==================== DEV PANEL ====================
+        function openDevPanel() {
+            document.getElementById('dev-panel').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            populateDevPanel();
+        }
+
+        function closeDevPanel() {
+            document.getElementById('dev-panel').classList.remove('active');
+            document.body.style.overflow = '';
+            renderAll();
+        }
+
+        function populateDevPanel() {
+            document.getElementById('dev-name').value = appData.name;
+            document.getElementById('dev-bio').value = appData.bio;
+            document.getElementById('dev-about').value = appData.about;
+            document.getElementById('dev-goals').value = appData.goals.join('\n');
+            document.getElementById('dev-journey').value = appData.journey.join('\n');
+            document.getElementById('dev-techstack').value = appData.techstack.join('\n');
+            document.getElementById('dev-footer').value = appData.footer;
+            document.getElementById('dev-music-url').value = appData.musicUrl || '';
+            document.getElementById('dev-theme').value = appData.theme;
+            updatePhotoPreview();
+
+            // Stats
+            const statsList = document.getElementById('dev-stats-list');
+            statsList.innerHTML = appData.stats.map((s, i) => `
+            <div style="display:flex;gap:5px;margin-bottom:6px;align-items:center;flex-wrap:wrap;">
+              <input value="${s.label}" placeholder="Label" style="flex:1;min-width:80px;" onchange="appData.stats[${i}].label=this.value;saveData();">
+              <input value="${s.value}" placeholder="%" type="number" style="width:60px;" onchange="appData.stats[${i}].value=parseInt(this.value)||0;saveData();">
+              <input value="${s.color}" placeholder="Color" style="width:80px;" onchange="appData.stats[${i}].color=this.value;saveData();">
+              <button class="btn-sm btn-delete" onclick="appData.stats.splice(${i},1);saveData();populateDevPanel();">✕</button>
+            </div>
+          `).join('');
+
+            // Socials
+            const socialList = document.getElementById('dev-social-list');
+            socialList.innerHTML = appData.socials.map((s, i) => `
+            <div style="display:flex;gap:5px;margin-bottom:6px;align-items:center;flex-wrap:wrap;">
+              <input value="${s.icon}" placeholder="Icon" style="width:50px;" onchange="appData.socials[${i}].icon=this.value;saveData();">
+              <input value="${s.label}" placeholder="Label" style="flex:1;min-width:80px;" onchange="appData.socials[${i}].label=this.value;saveData();">
+              <input value="${s.url}" placeholder="URL" style="flex:2;min-width:120px;" onchange="appData.socials[${i}].url=this.value;saveData();">
+              <button class="btn-sm btn-delete" onclick="appData.socials.splice(${i},1);saveData();populateDevPanel();">✕</button>
+            </div>
+          `).join('');
+
+            // Projects
+            const projectsList = document.getElementById('dev-projects-list');
+            projectsList.innerHTML = appData.projects.map((p, i) => `
+            <div style="border:1px solid rgba(255,255,255,0.1);padding:8px;border-radius:8px;margin-bottom:8px;">
+              <input value="${p.logo}" placeholder="Logo" style="width:50px;" onchange="appData.projects[${i}].logo=this.value;saveData();">
+              <input value="${p.name}" placeholder="Name" style="width:120px;" onchange="appData.projects[${i}].name=this.value;saveData();">
+              <input value="${p.link}" placeholder="Link" style="width:140px;" onchange="appData.projects[${i}].link=this.value;saveData();">
+              <input value="${p.status}" placeholder="Status" style="width:90px;" onchange="appData.projects[${i}].status=this.value;saveData();">
+              <input value="${p.version}" placeholder="Version" style="width:70px;" onchange="appData.projects[${i}].version=this.value;saveData();">
+              <input value="${p.date}" placeholder="Date" style="width:100px;" onchange="appData.projects[${i}].date=this.value;saveData();">
+              <input value="${p.category}" placeholder="Category" style="width:90px;" onchange="appData.projects[${i}].category=this.value;saveData();">
+              <textarea placeholder="Description" onchange="appData.projects[${i}].desc=this.value;saveData();" style="width:100%;margin-top:4px;">${p.desc}</textarea>
+              <button class="btn-sm btn-delete" onclick="appData.projects.splice(${i},1);saveData();populateDevPanel();">🗑 Delete</button>
+            </div>
+          `).join('');
+        }
+
+        function addStat() {
+            appData.stats.push({ label: 'New Skill', value: 50, color: 'var(--neon-cyan)' });
+            saveData();
+            populateDevPanel();
+        }
+
+        function addSocial() {
+            appData.socials.push({ icon: '🔗', label: 'New Social', url: '#' });
+            saveData();
+            populateDevPanel();
+        }
+
+        function addProject() {
+            appData.projects.push({ logo: '📌', name: 'New Project', desc: 'Description here.', status: '✅ Active',
+                version: 'v1.0.0', date: '2025-01-01', category: 'Web', link: '#' });
+            saveData();
+            populateDevPanel();
+        }
+
+        function saveProfile() {
+            appData.name = document.getElementById('dev-name').value;
+            appData.bio = document.getElementById('dev-bio').value;
+            saveData();
+            renderAll();
+            alert('Profile saved! (Foto disimpan terpisah via crop)');
+        }
+
+        function saveContent() {
+            appData.about = document.getElementById('dev-about').value;
+            appData.goals = document.getElementById('dev-goals').value.split('\n').filter(l => l.trim());
+            appData.journey = document.getElementById('dev-journey').value.split('\n').filter(l => l.trim());
+            appData.techstack = document.getElementById('dev-techstack').value.split('\n').filter(l => l.trim());
+            saveData();
+            renderAll();
+            alert('Content saved!');
+        }
+
+        function saveFooter() {
+            appData.footer = document.getElementById('dev-footer').value;
+            saveData();
+            renderAll();
+            alert('Footer saved!');
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'thisisme_backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    appData = data;
+                    saveData();
+                    renderAll();
+                    populateDevPanel();
+                    alert('Data imported successfully!');
+                } catch (err) {
+                    alert('Invalid file format!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function backupData() {
+            saveData();
+            alert('Data backed up to localStorage!');
+        }
+
+        function restoreData() {
+            if (confirm('Restore all data to default? This cannot be undone.')) {
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                saveData();
+                renderAll();
+                populateDevPanel();
+                alert('Data restored to default!');
+            }
+        }
+
+        // ==================== RENDER ALL ====================
+        function renderAll() {
+            document.getElementById('profile-name-display').textContent = appData.name;
+            document.getElementById('bio-display').textContent = appData.bio;
+            renderProfilePhoto();
+            renderStats();
+            renderSocials();
+            renderProjects();
+            document.getElementById('about-content').innerHTML = appData.about.replace(/\n/g, '<br>');
+            const goalList = document.getElementById('goal-list');
+            goalList.innerHTML = appData.goals.map(g => `<li><span class="goal-check">✓</span> ${g}</li>`).join('');
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = appData.journey.map(j => `<div class="timeline-item">${j}</div>`).join('');
+            const techGrid = document.getElementById('tech-grid');
+            const techIcons = { 'HTML': '🟧', 'CSS': '🟦', 'JavaScript': '🟨', 'Python': '🐍', 'Git': '🔀',
+                'GitHub': '🐙', 'VS Code': '💙' };
+            techGrid.innerHTML = appData.techstack.map(t =>
+                `<div class="tech-item"><span class="tech-icon">${techIcons[t]||'💠'}</span>${t}</div>`).join('');
+            document.querySelector('.footer-text').innerHTML =
+                `Design by : <span style="color:var(--neon-cyan);">${appData.footer}</span>`;
+            startTypingEffect();
+            setTimeout(animateCircularProgress, 300);
+            document.querySelectorAll('.reveal').forEach(r => r.classList.add('revealed'));
+        }
+
+        function renderStats() {
+            const statsGrid = document.getElementById('stats-grid');
+            const colors = ['var(--neon-cyan)', 'var(--neon-purple)', 'var(--neon-pink)', '#ff6b6b', '#ffd93d',
+            '#6bcb77'];
+            statsGrid.innerHTML = appData.stats.map((s, i) => `
+            <div class="circular-progress">
+              <svg viewBox="0 0 140 140">
+                <circle class="bg-circle" cx="70" cy="70" r="60"/>
+                <circle class="fg-circle" cx="70" cy="70" r="60" stroke="${s.color||colors[i%colors.length]}" stroke-dasharray="377" stroke-dashoffset="377" data-progress="${s.value}" id="circ-${i}"/>
+                <text class="progress-text" x="70" y="70" id="circ-${i}-text">0%</text>
+              </svg>
+              <span class="label">${s.label}</span>
+            </div>
+          `).join('');
+            setTimeout(animateCircularProgress, 400);
+        }
+
+        function renderSocials() {
+            const socialGrid = document.getElementById('social-grid');
+            socialGrid.innerHTML = appData.socials.map(s => `
+            <div class="social-card ripple" onclick="openSocial('${s.url.replace(/'/g, "\\'")}')" title="${s.label}">
+              <div class="social-icon">${s.icon}</div>
+              <div class="social-label">${s.label}</div>
+            </div>
+          `).join('');
+        }
+
+        function renderProjects() {
+            const projectGrid = document.getElementById('project-grid');
+            projectGrid.innerHTML = appData.projects.map(p => `
+            <div class="project-card ripple" data-name="${p.name}" data-link="${p.link}" onclick="openProjectCard(this)">
+              <div class="project-logo">${p.logo}</div>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+              <div class="meta">
+                <span>${p.status}</span><span>${p.version}</span><span>${p.date}</span><span>${p.category}</span>
+              </div>
+              <span class="btn-open">Open Project</span>
+            </div>
+          `).join('');
+        }
+
+        // Initial render
+        renderAll();
+        setTimeout(animateCircularProgress, 600);
+
+        // ==================== KEYBOARD SHORTCUT ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                openDevModal();
+            }
+        });
+
+        // Close crop modal on overlay click
+        document.getElementById('crop-modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) closeCropModal();
+        });
+
+        console.log('%c⚡ This is me %c| %cPremium Futuristic Website %c🚀',
+            'color:#00f5d4;font-size:1.5rem;font-weight:bold;',
+            '',
+            'color:#b347ea;',
+            'color:#00d4ff;');
+        console.log('%cDev ID: AD-679-899DX-57 %c| %cPress Ctrl+D for quick access',
+            'color:#ff3d8e;',
+            '',
+            'color:#888;');
+    </script>
+</body>
+</html>
